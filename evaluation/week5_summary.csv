@@ -1,0 +1,5 @@
+candidate_id,model_id,planned,attempted,completed,scored,errors,not_tested,correct,success_rate,median_latency_s,p90_latency_s,answer,abstain,conflict,refuse
+A,Qwen/Qwen2.5-1.5B-Instruct,10,10,10,10,0,0,4,4/10,1.3213,2.5143,4/4,0/2,0/2,0/2
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,10,10,10,10,0,0,5,5/10,1.3523,2.5983,4/4,0/2,0/2,1/2
+C1,rule-based extractive overlap (no gates),10,10,10,10,0,0,4,4/10,0.0000,0.0001,4/4,0/2,0/2,0/2
+C2,rule-based extractive overlap + scope gate + abstain/conflict rules,10,10,10,10,0,0,6,6/10,0.0000,0.0000,3/4,1/2,0/2,2/2
