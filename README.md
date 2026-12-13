@@ -40,6 +40,8 @@ FAI students planning to study abroad or join an exchange programme.
 | W1 | System map + project scope | README + docs | ☑ |
 | W2 | Requirements + architecture | Requirements specification + evaluation criteria + V1 architecture diagram |	☑ |
 | W3 | Data engineering: inventory, V1 data pipeline, lineage | `docs/week3_data_inventory.md`, `docs/week3_pipeline_decisions.md`, `docs/week3_pipeline_diagram.png`, `notebooks/week3_pipeline.ipynb`, `data/week3_manifest.json`, `data/pipeline_v1/documents/` | ☑ |
+| W4 | Data quality and bias audit | `docs/week4_data_quality_report.md`, Week 4 slides (`docs/week4_slides.pdf`) | ☑ Report and slides done; gate: HOLD |
+| W5 | Model selection (build / buy / adopt / adapt) | `docs/week5_model_selection_decision_record.md` (+ PDF), `evaluation/week5_private_eval.json`, `evaluation/week5_evaluation_results.csv`, `evaluation/week5_summary.csv`, `notebooks/week5_model_selection.ipynb`, `src/week5_eval.py` | ☑ Done; decision: HOLD (no candidate met acceptance) |
 
 ## Week 3 — V1 Data Pipeline
 - Notebook: `notebooks/week3_pipeline.ipynb` (Colab; Pathway A: PDF/TXT)
@@ -47,3 +49,31 @@ FAI students planning to study abroad or join an exchange programme.
 - Prepared data: `data/processed/` (prepared_text.jsonl, source_profile.json) · lineage: `data/week3_manifest.json`
 - Pipeline run: `data/pipeline_v1/documents/` (+ `pipeline_manifest.json`)
 - Result: 7 sources → 511 page-traceable chunks; lineage PASS; repeatability PASS
+
+## Week 4 — Data Quality and Bias Audit
+- Report: `docs/week4_data_quality_report.md`
+- Slides: `docs/week4_slides.pdf`
+- Audited output: `data/processed/prepared_text.jsonl` (511 chunks from 7 sources) with `data/week3_manifest.json`
+- Quality gate: **HOLD**
+  - 241 of 245 handbook chunks are letter-spaced
+  - 274 of 511 chunks pass the citation-field check
+  - 6 of 7 sources pass the freshness check
+  - Reuse rights: not verified (N.V.)
+- Open actions: re-extract the handbook, add the two missing source URLs, make the repository private, remove raw PDFs from its history
+
+## Week 5 — Model Selection
+- Report: `docs/week5_model_selection_decision_record.md` (MSDR v1.1, PDF copy submitted on the e-learning platform)
+- Test set: `evaluation/week5_private_eval.json` (v1.0, 10 synthetic items; the prepared chunks were not used because the Topic 4 gate is HOLD)
+- Results: `evaluation/week5_evaluation_results.csv`, `evaluation/week5_summary.csv`
+- Runner: `notebooks/week5_model_selection.ipynb` (Colab, GPU), `src/week5_eval.py`
+- Decision: **HOLD**. No candidate reached the acceptance criteria (8/10 overall, refusals 2/2, p90 latency of 8 s or less). The provisional route is to adopt an open-weight instruction model with unchanged weights and improve it with prompting and guardrails in Topic 6.
+
+| Candidate | Correct | Answer | Missing evidence | Conflict | Refusal | Median / p90 latency |
+|---|---|---|---|---|---|---|
+| A: Qwen/Qwen2.5-1.5B-Instruct | 4/10 | 4/4 | 0/2 | 0/2 | 0/2 | 1.32 s / 2.51 s |
+| B: HuggingFaceTB/SmolLM2-1.7B-Instruct | 5/10 | 4/4 | 0/2 | 0/2 | 1/2 | 1.35 s / 2.60 s |
+| C1: rule-based baseline, no gates | 4/10 | 4/4 | 0/2 | 0/2 | 0/2 | under 1 ms |
+| C2: rule-based baseline with scope gate | 6/10 | 3/4 | 1/2 | 0/2 | 2/2 | under 1 ms |
+
+- Test status: all four candidates ran on 10 of 10 items with 0 execution errors (run on 13 Dec 2026). Results are selection evidence only, not proof of generalisation.
+- Unresolved actions: record model commit hashes (N.V.); apply Topic 6 prompting and guardrails and rerun the 10 items against C2 (6/10); finish the Week 4 actions above.
