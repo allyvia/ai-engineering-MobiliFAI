@@ -94,13 +94,15 @@ def gen_hf(tok, model, dev, item):
     import torch
     msgs = [{"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"Evidence:\n{item['evidence']}\n\nQuestion: {item['question']}"}]
-    ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt").to(dev)
+    text = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
+    enc = tok(text, return_tensors="pt").to(dev)
+    n_in = int(enc["input_ids"].shape[1])
     t0 = time.perf_counter()
     with torch.no_grad():
-        out = model.generate(ids, pad_token_id=tok.eos_token_id, **GEN)
+        out = model.generate(**enc, pad_token_id=tok.eos_token_id, **GEN)
     dt = time.perf_counter() - t0
-    text = tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True).strip()
-    return text, dt, int(ids.shape[1]), int(out.shape[1] - ids.shape[1])
+    text_out = tok.decode(out[0][n_in:], skip_special_tokens=True).strip()
+    return text_out, dt, n_in, int(out.shape[1] - n_in)
 
 
 # ---------------- scoring ----------------
